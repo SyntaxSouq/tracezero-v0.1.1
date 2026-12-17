@@ -1,0 +1,25 @@
+name: tor
+description: |
+  Route every probe through a local Tor SOCKS5 listener (default 127.0.0.1:9050)
+  and validate that rotating the circuit with ShadowShift actually breaks
+  linkability. Pair with `tracezero scan --profile tor --rotate`.
+
+probes:
+  - ip_geo
+  - dns_leak
+  - ipv6_leak
+  - http_headers
+  - tls_fingerprint
+
+proxy:
+  url: "socks5h://127.0.0.1:9050"
+  tor_control: "socks5h://127.0.0.1:9051"
+  rotate_cmd: "shadowshift rotate"
+
+thresholds:
+  linkability_alert: 0.5
+
+options:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; rv:128.0) Gecko/20100101 Firefox/128.0"
+  expect_ipv6: false
+  tls_endpoint: "https://tls.peet.ws/api/all"

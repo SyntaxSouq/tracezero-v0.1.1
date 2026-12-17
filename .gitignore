@@ -1,0 +1,44 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.hatch/
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.coverage.*
+
+# TraceZero runtime artefacts
+.tracezero/
+tracezero.db
+tracezero.db.wal
+reports/
+*.tracezero.json
+
+# Demo asset generation scratch (scripts/make_assets.py)
+.asset-frames/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

@@ -1,0 +1,23 @@
+name: default
+description: |
+  Baseline profile — runs every registered probe against public echo endpoints
+  with no proxy. Use this the first time to see what a plain connection leaks.
+
+probes:
+  - ip_geo
+  - dns_leak
+  - ipv6_leak
+  - http_headers
+  - tls_fingerprint
+
+proxy:
+  url: null
+  tor_control: null
+  rotate_cmd: null
+
+thresholds:
+  linkability_alert: 0.4
+
+options:
+  user_agent: "TraceZero/0.1"
+  expect_ipv6: false

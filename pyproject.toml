@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tracezero-cli"
+version = "0.1.1"
+description = "Continuous privacy-posture validator. Detects leaks, TLS/browser fingerprint drift, and cross-session linkability across your Tor/VPN stack."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "SyntaxSouq" }]
+keywords = [
+    "privacy", "opsec", "tor", "vpn", "fingerprinting",
+    "dns-leak", "webrtc", "ja3", "ja4", "osint", "security",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "httpx[socks]>=0.27",
+    "socksio>=1.0",
+    "dnspython>=2.4",
+    "pyyaml>=6.0",
+    "pydantic>=2.7",
+    "duckdb>=1.0",
+    "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.44"]
+pdf     = ["weasyprint>=61.2", "jinja2>=3.1", "markdown>=3.6"]
+branding = ["cairosvg>=2.7"]
+dev     = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "types-PyYAML",
+]
+
+[project.urls]
+Homepage   = "https://github.com/SyntaxSouq/tracezero-v0.1.1"
+Source     = "https://github.com/SyntaxSouq/tracezero-v0.1.1"
+Issues     = "https://github.com/SyntaxSouq/tracezero-v0.1.1/issues"
+Changelog  = "https://github.com/SyntaxSouq/tracezero-v0.1.1/releases"
+
+[project.scripts]
+tracezero = "tracezero.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tracezero"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/tracezero", "docs", "tests", "README.md", "LICENSE", "SECURITY.md", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM"]
+# B008: `typer.Option(...)` in parameter defaults is Typer's documented API.
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

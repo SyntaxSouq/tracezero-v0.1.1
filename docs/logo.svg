@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TraceZero logo">
+  <title>TraceZero</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%"  stop-color="#0f2a33"/>
+      <stop offset="60%" stop-color="#081820"/>
+      <stop offset="100%" stop-color="#03090d"/>
+    </radialGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"  stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"  stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Badge -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="url(#cyan)" stroke-width="2"/>
+
+  <!-- Radar rings -->
+  <g fill="none" stroke="#0e7490" stroke-width="0.8" opacity="0.55">
+    <circle cx="64" cy="64" r="46"/>
+    <circle cx="64" cy="64" r="32"/>
+    <circle cx="64" cy="64" r="18"/>
+  </g>
+
+  <!-- Crosshair -->
+  <g stroke="#22d3ee" stroke-width="1.2" opacity="0.85" stroke-linecap="round">
+    <line x1="64" y1="10"  x2="64" y2="24"/>
+    <line x1="64" y1="104" x2="64" y2="118"/>
+    <line x1="10"  y1="64" x2="24"  y2="64"/>
+    <line x1="104" y1="64" x2="118" y2="64"/>
+  </g>
+
+  <!-- Fingerprint motif (stylised arcs) -->
+  <g fill="none" stroke="url(#cyan)" stroke-width="2" stroke-linecap="round" filter="url(#glow)" opacity="0.95">
+    <path d="M 42 78 Q 42 46 64 42 Q 86 46 86 78"/>
+    <path d="M 48 80 Q 48 54 64 50 Q 80 54 80 80"/>
+    <path d="M 54 82 Q 54 60 64 58 Q 74 60 74 82"/>
+    <path d="M 60 84 Q 60 66 64 66 Q 68 66 68 84"/>
+  </g>
+
+  <!-- "Zero" strike-through -->
+  <line x1="34" y1="94" x2="94" y2="34"
+        stroke="url(#red)" stroke-width="4.5" stroke-linecap="round" opacity="0.95"/>
+  <line x1="34" y1="94" x2="94" y2="34"
+        stroke="#7f1d1d" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- T0 monogram -->
+  <text x="64" y="112" text-anchor="middle"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="14" font-weight="700" fill="#a5f3fc" letter-spacing="1">
+    T0
+  </text>
+</svg>
