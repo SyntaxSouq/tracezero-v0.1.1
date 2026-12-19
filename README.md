@@ -5,14 +5,14 @@
 <h1 align="center">TraceZero</h1>
 
 <p align="center">
-  <strong>Zero trace. Full proof.</strong><br/>
-  Continuous privacy-posture validator.<br/>
-  Detects leaks, TLS/browser fingerprint drift, and cross-session linkability across your Tor/VPN stack.
+  <strong>Rotate, then verify your assumptions.</strong><br/>
+  Privacy-posture self-audit for your Tor/VPN stack.<br/>
+  Detects leaks, TLS/browser fingerprint drift, and heuristic cross-session linkability.
 </p>
 
 <p align="center">
-  <strong>Version v0.1.1</strong> (legacy release) &nbsp;·&nbsp;
-  <a href="https://github.com/SyntaxSouq/tracezero-v0.1.2"><strong>v0.1.2 (latest) →</strong></a>
+  <strong>Version v0.1.1</strong> (legacy release, archived) &nbsp;·&nbsp;
+  <a href="https://github.com/SyntaxSouq/tracezero"><strong>Canonical repo: SyntaxSouq/tracezero →</strong></a>
 </p>
 
 <p align="center">
@@ -38,12 +38,12 @@
 
 > **Version selector**
 > - **v0.1.1** — this repository · legacy release (Linux/macOS; resilient DNS-leak probe, HTML/PDF reporters)
-> - **v0.1.2** — latest release · adds Windows DNS resolver support + Windows CI → https://github.com/SyntaxSouq/tracezero-v0.1.2
+> - **v0.1.2** — adds Windows DNS resolver support + Windows CI; now consolidated as a tag in the canonical repo → https://github.com/SyntaxSouq/tracezero
 
 You rotated your Tor exit. Great. But your **JA3 fingerprint didn't change**,
 your **canvas hash is identical**, and your **Accept-Language still reads
-`en-US,en;q=0.9`**. Any passive observer on the target server already knows
-all three sessions were you.
+`en-US,en;q=0.9`**. Those stable signals may let a passive observer on the
+target server correlate all three sessions.
 
 **TraceZero is the tool that tells you this.**
 
