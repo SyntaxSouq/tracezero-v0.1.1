@@ -29,6 +29,13 @@
 
 ---
 
+> [!IMPORTANT]
+> **This repository has moved to [SyntaxSouq/tracezero](https://github.com/SyntaxSouq/tracezero).**
+> v0.1.1 lives on there as the [`v0.1.1` tag and release](https://github.com/SyntaxSouq/tracezero/releases/tag/v0.1.1),
+> alongside every newer release. This repository is archived and read-only;
+> please open issues and pull requests on the canonical repository.
+> `pipx install tracezero-cli==0.1.1` keeps working.
+
 > **Version selector**
 > - **v0.1.1** — this repository · legacy release (Linux/macOS; resilient DNS-leak probe, HTML/PDF reporters)
 > - **v0.1.2** — latest release · adds Windows DNS resolver support + Windows CI → https://github.com/SyntaxSouq/tracezero-v0.1.2
