@@ -11,12 +11,14 @@ rotator for Linux. TraceZero uses it to:
 
 We support two invocation modes:
 
-- **CLI** (default): shell out to `shadowshift rotate` if it's on PATH.
-- **ControlPort** (advanced): if `stem` is installed and the profile
-  declares `proxy.tor_control`, use the Tor controller directly.
+- **CLI** (default): shell out to `shadowshift rotate` if it's on PATH. That
+  subcommand runs without root and speaks the Tor control protocol itself
+  (TCP 127.0.0.1:9051, or the `/run/tor/control` socket on Debian/Ubuntu).
+- **ControlPort** (advanced): if `stem` is installed, send NEWNYM directly.
 
-Everything falls back gracefully — if neither is available the caller
-just gets `Rotated=False` and TraceZero continues without rotation.
+Everything falls back gracefully — if the CLI fails (for example an older
+ShadowShift without `rotate`) we try `stem`, and if neither is available the
+caller just gets `Rotated=False` and TraceZero continues without rotation.
 """
 
 from __future__ import annotations
@@ -55,15 +57,16 @@ def rotate_once(timeout: float = 15.0) -> RotateOutcome:
                 timeout=timeout,
                 check=False,
             )
-            return RotateOutcome(
-                rotated=(r.returncode == 0),
-                method="shadowshift-cli",
-                detail=(r.stdout or r.stderr).strip()[:200],
-            )
+            output = (r.stdout or r.stderr).strip()[:200]
+            if r.returncode == 0:
+                return RotateOutcome(rotated=True, method="shadowshift-cli", detail=output)
+            cli_detail = output or f"exit code {r.returncode}"
         except Exception as exc:  # noqa: BLE001
-            return RotateOutcome(rotated=False, method="shadowshift-cli", detail=str(exc))
+            cli_detail = str(exc)
+    else:
+        cli_detail = ""
 
-    # Fallback: try stem directly
+    # Fallback: try stem directly (also covers an older CLI without `rotate`).
     try:
         from stem.control import Controller  # type: ignore
 
@@ -74,11 +77,10 @@ def rotate_once(timeout: float = 15.0) -> RotateOutcome:
             controller.signal("NEWNYM")
             return RotateOutcome(rotated=True, method="stem", detail="NEWNYM signal sent")
     except Exception:  # noqa: BLE001
-        return RotateOutcome(
-            rotated=False,
-            method="none",
-            detail="ShadowShift CLI not found and stem unavailable; skipping rotation",
-        )
+        detail = "ShadowShift CLI not found and stem unavailable; skipping rotation"
+        if cli_detail:
+            detail = f"shadowshift rotate failed ({cli_detail}); stem unavailable"
+        return RotateOutcome(rotated=False, method="none", detail=detail)
 
 
 def available() -> dict[str, bool]:

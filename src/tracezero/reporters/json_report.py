@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from tracezero import __version__
 from tracezero.models import DriftReport, LinkPair, Session
 
 
@@ -17,7 +18,7 @@ def to_json(
 ) -> dict:
     payload = {
         "tool": "tracezero",
-        "version": "0.1.0",
+        "version": __version__,
         "session": json.loads(session.model_dump_json()),
         "linkability": [json.loads(p.model_dump_json()) for p in (links or [])],
         "drift": json.loads(drift_report.model_dump_json()) if drift_report else None,
